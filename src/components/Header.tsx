@@ -73,7 +73,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center">
+        <nav className="hidden lg:flex items-center">
           <Link
             key={'/'}
             to={'/'}
@@ -184,7 +184,7 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <Button
-            className="h-10 w-10 md:hidden"
+            className="h-10 w-10 lg:hidden"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -195,7 +195,7 @@ export function Header() {
       {/* Mobile Navigation */}
       <div
         className={
-          `md:hidden overflow-hidden transition-all duration-300 ease-in-out bg-background
+          `lg:hidden overflow-hidden transition-all duration-300 ease-in-out bg-background
           ${isOpen ? 'max-h-150' : 'max-h-0'}`
         }
       >
