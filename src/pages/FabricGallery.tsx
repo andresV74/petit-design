@@ -116,7 +116,7 @@ export function FabricGallery({ first, gender }: FabricGalleryProps) {
       : selectedFabric?.name_en
   }
 
-  if (girlLoading && boyLoading) return <LoadingIndicator type="line-simple" size="lg" label={t('catalog.loading')} />
+  if (girlLoading && boyLoading) return <LoadingIndicator type="line-simple" size="lg" label={t('fabricGallery.loading')} />
   if (girlError && boyError) return <ErrorMessage message={t('fabricGallery.error')} />
   if (!girlFabricsFull || girlFabricsFull.length === 0 || !boyFabricsFull || boyFabricsFull.length === 0) return <ErrorMessage message={t('fabricGallery.moreFabrics')} />
 

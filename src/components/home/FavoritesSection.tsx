@@ -65,7 +65,7 @@ export function FavoritesSection({ first = 80 }: ImportsListProps) {
     track.scrollTo({ left: targetPage * track.clientWidth, behavior: 'smooth' })
   }
 
-  if (loading) return <LoadingIndicator type="line-simple" size="lg" label={t('catalog.loading')} />
+  if (loading) return <LoadingIndicator type="line-simple" size="lg" label={t('favorites.loading')} />
   if (error) return <ErrorMessage message={t('catalog.error')} />
 
   return (

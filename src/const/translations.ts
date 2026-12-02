@@ -20,6 +20,7 @@ export const translations: Translations = {
   'header.fabrics': { es: 'Telas', en: "Fabrics" },
   'header.boysFabricsCatalog': { es: 'Catálogo Telas Niño', en: "Boy's Fabric Catalog" },
   'header.girlsFabricsCatalog': { es: 'Catálogo Telas Niña', en: "Girls' Fabrics Catalog" },
+  'header.loading': { es: 'Cargando menu', en: "Loading menu" },
 
   // Homepage hero
   'hero.beforeTitle': { es: '100% Personalizable', en: '100% Customizable'},
@@ -35,6 +36,7 @@ export const translations: Translations = {
   'hero.badgeSubtitle': { es: 'Bordamos el nombre de tu bebé con amor', en: `We embroider your baby's name with love` },
   'hero.cta': { es: 'Descubre toda la colección', en: 'Discover the entire collection' },
   'hero.whatsAppCta': { es: 'Abre WhatsApp', en: 'Open WhatsApp' },
+  'hero.loading': { es: 'Cargando imágenes', en: "Loading images" },
 
   // Homepage featured kits
   'kits.title': { es: 'Kits Personalizados', en: 'Personalized Kits' },
@@ -43,6 +45,7 @@ export const translations: Translations = {
     en: `Complete sets designed for your baby's birth. Everything you need in one package, with the possibility of personalizing it with your little one's name.`
   },
   'kits.cta': { es: 'Ver todos los Kits', en: 'View all Kits' },
+  'kits.loading': { es: 'Cargando kits', en: 'Loading kits' },
 
   // Favorites
   'favorites.title': { es: 'Nuestros Favoritos', en: 'Our Favorites' },
@@ -50,6 +53,7 @@ export const translations: Translations = {
   'favorites.prev': { es: 'Ver favoritos anteriores', en: 'View previous favorites' },
   'favorites.next': { es: 'Ver más favoritos', en: 'View more favorites' },
   'favorites.goTo': { es: 'Ir a la página {page}', en: 'Go to page {page}' },
+  'favorites.loading': { es: 'Cargando favoritos', en: 'Loading favorites' },
 
   // Homepage categories
   'categories.title': { es: 'Nuestras Categorías', en: 'Our Categories' },
@@ -258,6 +262,7 @@ export const translations: Translations = {
   'products.featured': { es: 'Productos Destacados', en: 'Featured Products' },
   'products.viewAll': { es: 'Ver todos los productos', en: 'View all products' },
   'products.from': { es: 'Desde', en: 'From' },
+  'products.loading': { es: 'Cargando información del producto', en: 'Loading product info' },
 
   // Product page
   'product.personalize': { es: 'Personaliza tu producto', en: 'Personalize your product' },
@@ -327,6 +332,7 @@ export const translations: Translations = {
   'cart.color': { es: 'Color:', en: 'Color:' },
   'cart.font': { es: 'Fuente:', en: 'Font:' },
   'cart.fabric': { es: 'Tela:', en: 'Fabric:' },
+  'cart.loading': { es: 'Cargando carrito', en: 'Loading cart' },
   'cart.observations': { es: 'Observaciones:', en: 'Observations:' },
   'cart.checkout': { es: 'Proceder al pago', en: 'Go to checkout' },
   'cart.empty': { es: 'Tu carrito está vacío', en: 'Your cart is empty' },
@@ -346,6 +352,7 @@ export const translations: Translations = {
   'search.noResults': { es: 'No se encontraron resultados para tu búsqueda.', en: 'No results found for your search.' },
   'search.tryAgain': { es: 'Intenta con otra palabra clave o revisa la ortografía.', en: 'Try another keyword or check the spelling.' },
   'search.viewAll': { es: 'Ver todos los productos', en: 'View all products' },
+  'search.loading': { es: 'Cargando resultados', en: 'Loading results' },
 
   // Terms Page
   'terms.title': { es: 'Términos y Condiciones de Uso y Compra', en: 'Terms and Conditions of Use and Purchase' },
@@ -585,6 +592,7 @@ export const translations: Translations = {
   },
   'fabricGallery.seeMore': { es: 'Ver más',  en: 'See more' },
   'fabricGallery.moreFabrics': { es: 'Próximamente nuevas telas disponibles',  en: 'New fabrics coming soon' },
+  'fabricGallery.loading': { es: 'Cargando telas',  en: 'Loading fabrics' },
   'fabricGallery.error': { es: 'Error al cargar telas.',  en: 'Error loading fabrics.' },
 
   // Colors

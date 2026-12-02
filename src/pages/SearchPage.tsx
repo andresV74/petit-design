@@ -17,7 +17,7 @@ export function SearchPage() {
       ? `https://petitdesign.co/search/${handle}`
       : 'https://petitdesign.co/search'
 
-  if (loading) return <LoadingIndicator type="line-simple" size="lg" label={t('catalog.loading')} />
+  if (loading) return <LoadingIndicator type="line-simple" size="lg" label={t('search.loading')} />
   if (error) return <ErrorMessage message={t('catalog.error')} />
 
   return (

@@ -39,7 +39,7 @@ export function HeroSection() {
           src="/hero-banner.webp"
           alt="Petit Design - Productos personalizados para bebé" />)
         : loading ? (
-          <LoadingIndicator type="line-simple" size="lg" label={t('catalog.loading')} />)
+          <LoadingIndicator type="line-simple" size="lg" label={t('hero.loading')} />)
         : images.length === 0 ? (
           <img
             src="/hero-banner.webp"

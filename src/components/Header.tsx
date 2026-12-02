@@ -40,7 +40,7 @@ export function Header() {
     { href: '/contacto', label: t('nav.contact') },
   ]
 
-  if (loading) return <LoadingIndicator type="line-simple" size="lg" label={t('catalog.loading')} />
+  if (loading) return <LoadingIndicator type="line-simple" size="sm" height="h-20" label={t('header.loading')} />
   if (error) return <ErrorMessage message={t('product.error')} />
 
   const handleSearchVisibility = () => {

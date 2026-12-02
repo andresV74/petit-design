@@ -2,7 +2,7 @@
 
 const styles = {
 	sm: {
-		root: "gap-4",
+		root: "gap-1",
 		label: "text-sm",
 		spinner: "size-8",
 	},
@@ -37,10 +37,11 @@ interface LoadingIndicatorProps {
 	/**
 	 * Optional text label displayed below the indicator.
 	 */
+	height?: string
 	label?: string
 }
 
-export const LoadingIndicator = ({ type = "line-simple", size = "sm", label }: LoadingIndicatorProps) => {
+export const LoadingIndicator = ({ type = "line-simple", size = "sm", height, label }: LoadingIndicatorProps) => {
 	const renderSpinner = () => {
 		if (type === "line-spinner") {
 			return (
@@ -93,7 +94,6 @@ export const LoadingIndicator = ({ type = "line-simple", size = "sm", label }: L
 			)
 		}
 
-		// Default case: type === "line-simple"
 		return (
 			<svg className={`animate-spin ${styles[size].spinner}`} viewBox="0 0 32 32" fill="none">
 				<circle className="stroke-mint-light" cx="16" cy="16" r="14" stroke="currentColor" strokeWidth="4" />
@@ -113,7 +113,7 @@ export const LoadingIndicator = ({ type = "line-simple", size = "sm", label }: L
 	}
 
 	return (
-		<div className={`min-height flex flex-col items-center justify-center ${styles[size].root}`}>
+		<div className={`${height ? height : 'min-height'} flex flex-col items-center justify-center ${styles[size].root}`}>
 			{renderSpinner()}
 			{label && <span className={`text-mint-dark ${styles[size].label}`}>{label}</span>}
 		</div>

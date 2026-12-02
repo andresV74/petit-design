@@ -13,7 +13,7 @@ export function CartPage() {
   const [acceptedTerms, setAcceptedTerms] = useState(false)
   const [showTermsError, setShowTermsError] = useState(false)
 
-  if (loading) return <LoadingIndicator type="line-simple" size="lg" label={t('catalog.loading')} />
+  if (loading) return <LoadingIndicator type="line-simple" size="lg" label={t('cart.loading')} />
   if (error) return <ErrorMessage message={t('cart.error')} />
   if (!cart || cart.totalQuantity === 0) {
     return (
