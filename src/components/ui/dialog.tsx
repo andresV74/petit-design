@@ -79,6 +79,7 @@ export const Dialog = forwardRef<DialogRef, DialogProps>(
 					<Button
 						className="absolute right-3 top-3 z-10 p-1 bg-white opacity-85 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
 						onClick={() => dialogRef.current?.close()}
+						aria-label={t('product.closeZoom')}
 					>
 						<X />
 					</Button>
@@ -88,12 +89,14 @@ export const Dialog = forwardRef<DialogRef, DialogProps>(
 						<>
 							<button
 								onClick={() => handleZoomNavigate('prev')}
+								aria-label={t('product.previousFabric')}
 								className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 shadow-lg hover:bg-white transition-colors z-10 cursor-pointer"
 							>
 								<ChevronLeft className="h-5 w-5" />
 							</button>
 							<button
 								onClick={() => handleZoomNavigate('next')}
+								aria-label={t('product.nextFabric')}
 								className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 shadow-lg hover:bg-white transition-colors z-10 cursor-pointer"
 							>
 								<ChevronRight className="h-5 w-5" />

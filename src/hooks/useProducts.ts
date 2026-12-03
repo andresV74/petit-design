@@ -18,6 +18,10 @@ export function useProducts(first = 80) {
           variables: { first },
         })
 
+        if ('errors' in response && response.errors) {
+          throw new Error(response.errors.message)
+        }
+
         if (!cancelled) {
           const edges = response?.data?.products?.edges ?? []
           setData(edges.map((e: { node: Product }) => e.node))

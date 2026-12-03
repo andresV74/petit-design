@@ -21,6 +21,13 @@ export const translations: Translations = {
   'header.boysFabricsCatalog': { es: 'Catálogo Telas Niño', en: "Boy's Fabric Catalog" },
   'header.girlsFabricsCatalog': { es: 'Catálogo Telas Niña', en: "Girls' Fabrics Catalog" },
   'header.loading': { es: 'Cargando menu', en: "Loading menu" },
+  'header.error': { es: 'No pudimos cargar el menú.', en: 'We could not load the menu.' },
+  'header.openMenu': { es: 'Abrir menú', en: 'Open menu' },
+  'header.closeMenu': { es: 'Cerrar menú', en: 'Close menu' },
+  'header.search': { es: 'Buscar', en: 'Search' },
+  'header.submitSearch': { es: 'Buscar productos', en: 'Search products' },
+  'header.cart': { es: 'Ver carrito', en: 'View cart' },
+  'header.changeLanguage': { es: 'Cambiar idioma', en: 'Change language' },
 
   // Homepage hero
   'hero.beforeTitle': { es: '100% Personalizable', en: '100% Customizable'},
@@ -295,6 +302,9 @@ export const translations: Translations = {
     es: 'Puedes seleccionar hasta {max} telas',
     en: 'You can select up to {max} fabrics'
   },
+  'product.closeZoom': { es: 'Cerrar', en: 'Close' },
+  'product.previousFabric': { es: 'Tela anterior', en: 'Previous fabric' },
+  'product.nextFabric': { es: 'Tela siguiente', en: 'Next fabric' },
   'product.fontTitle': { es: 'Tipo de letra', en: 'Font' },
   'product.fontCta': { es: 'Escoge tipo de letra para el nombre', en: 'Choose a font for the name' },
   'product.namePreview': {
@@ -338,6 +348,9 @@ export const translations: Translations = {
   'cart.empty': { es: 'Tu carrito está vacío', en: 'Your cart is empty' },
   'cart.continueShopping': { es: 'Volver a la tienda', en: 'Back to Store' },
   'cart.error': { es: 'Ocurrió un error al cargar el carrito.', en: 'An error occurred while loading the cart.' },
+  'cart.decreaseQuantity': { es: 'Disminuir cantidad', en: 'Decrease quantity' },
+  'cart.increaseQuantity': { es: 'Aumentar cantidad', en: 'Increase quantity' },
+  'cart.removeProduct': { es: 'Eliminar producto', en: 'Remove product' },
   'cart.termsAcceptPrefix': { es: 'He leído y acepto los ', en: 'I have read and accept the ' },
   'cart.termsLinkTerms': { es: 'Términos y Condiciones', en: 'Terms and Conditions' },
   'cart.termsLinkAnd': { es: ' y la ', en: ' and the ' },
@@ -574,6 +587,10 @@ export const translations: Translations = {
     es: `Horario de atención: Lunes a Viernes de 8:00 a.m. a 5:00 p.m.`,
     en: `Hours of operation: Monday through Friday, 8:00 a.m. to 5:00 p.m.`,
   },
+  'returns.outro': {
+    es: `Si tienes dudas adicionales sobre esta política, escríbenos por WhatsApp o a petitanddesign@gmail.com y con gusto te ayudaremos.`,
+    en: `If you have any questions about this policy, message us on WhatsApp or at petitanddesign@gmail.com and we will be happy to help.`,
+  },
 
   // Fabric Gallery
   'fabricGallery.boysTitle': { es: 'Catálogo de Telas - Niño', en: 'Fabric Catalog - Boy' },
@@ -594,6 +611,7 @@ export const translations: Translations = {
   'fabricGallery.moreFabrics': { es: 'Próximamente nuevas telas disponibles',  en: 'New fabrics coming soon' },
   'fabricGallery.loading': { es: 'Cargando telas',  en: 'Loading fabrics' },
   'fabricGallery.error': { es: 'Error al cargar telas.',  en: 'Error loading fabrics.' },
+  'fabricGallery.modeFabrics': { es: 'No hay telas disponibles en este momento.',  en: 'No fabrics are available at the moment.' },
 
   // Colors
   'color.blanco': { es: 'Blanco', en: 'White' },

@@ -12,25 +12,47 @@ export function CartPage() {
   const { t } = useLanguage()
   const [acceptedTerms, setAcceptedTerms] = useState(false)
   const [showTermsError, setShowTermsError] = useState(false)
+  const pageTitle = `${t('cart.title')} | Petit Design`
 
-  if (loading) return <LoadingIndicator type="line-simple" size="lg" label={t('cart.loading')} />
-  if (error) return <ErrorMessage message={t('cart.error')} />
+  if (loading) {
+    return (
+      <>
+        <title>{pageTitle}</title>
+        <LoadingIndicator type="line-simple" size="lg" label={t('cart.loading')} />
+      </>
+    )
+  }
+
+  if (error) {
+    return (
+      <>
+        <title>{pageTitle}</title>
+        <ErrorMessage message={t('cart.error')} />
+      </>
+    )
+  }
+
   if (!cart || cart.totalQuantity === 0) {
     return (
-      <section className="container min-height px-4 py-12 md:py-16 text-center">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-8">{t('cart.title')}</h1>
-        <p>{t('cart.empty')}</p>
-        <Link to="/collections" className="mt-4 inline-block bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-md">
-          {t('cart.continueShopping')}
-        </Link>
-      </section>
+      <>
+        <title>{pageTitle}</title>
+        <section className="container min-height px-4 py-12 md:py-16 text-center">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-8">{t('cart.title')}</h1>
+          <p>{t('cart.empty')}</p>
+          <Link to="/collections" className="mt-4 inline-block bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-md">
+            {t('cart.continueShopping')}
+          </Link>
+        </section>
+      </>
     );
   }
 
   const lines = cart.lines?.edges ?? []
 
   return (
-    <section className="container px-4 py-12 md:py-16">
+    <>
+      <title>{pageTitle}</title>
+      <section className="container px-4 py-12 md:py-16">
       <header className="text-center mb-8">
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-4">
           {t('cart.title')}
@@ -120,6 +142,7 @@ export function CartPage() {
                   <button
                     type="button"
                     disabled={line.quantity === 1}
+                    aria-label={t('cart.decreaseQuantity')}
                     className='size-10 flex items-center justify-center cursor-pointer disabled:text-gray-medium disabled:cursor-default hover:bg-mint-dark hover:text-muted transition-all'
                     onClick={() => changeQuantity(line.id, Math.max(1, line.quantity - 1))}
                   >
@@ -132,6 +155,7 @@ export function CartPage() {
 
                   <button
                     type="button"
+                    aria-label={t('cart.increaseQuantity')}
                     className='size-10 flex items-center justify-center cursor-pointer hover:bg-mint-dark hover:text-muted transition-all'
                     onClick={() => changeQuantity(line.id, line.quantity + 1)}
                   >
@@ -142,6 +166,7 @@ export function CartPage() {
                 <button
                   type="button"
                   onClick={() => removeLine(line.id)}
+                  aria-label={t('cart.removeProduct')}
                   className='cursor-pointer transition-all text-gray-medium hover:text-foreground'
                 >
                   <Trash2Icon className='size-4' />
@@ -213,5 +238,6 @@ export function CartPage() {
         )}
       </section>
     </section>
+    </>
   )
 }

@@ -8,4 +8,8 @@ export const shopifyClient = createStorefrontApiClient({
   storeDomain: shopDomain,
   apiVersion,
   publicAccessToken: storefrontToken,
+  // Resolve `fetch` at call time instead of capturing the global reference
+  // when this module is imported. This keeps the client compatible with
+  // environments that patch/replace `globalThis.fetch` later (MSW, polyfills).
+  customFetchApi: (...args) => fetch(...args),
 })

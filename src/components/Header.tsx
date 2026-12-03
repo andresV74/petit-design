@@ -41,7 +41,7 @@ export function Header() {
   ]
 
   if (loading) return <LoadingIndicator type="line-simple" size="sm" height="h-20" label={t('header.loading')} />
-  if (error) return <ErrorMessage message={t('product.error')} />
+  if (error) return <ErrorMessage message={t('header.error')} />
 
   const handleSearchVisibility = () => {
     setSearchVisible(!searchVisible)
@@ -156,6 +156,8 @@ export function Header() {
           <Button
             className="flex items-center gap-1.5 text-muted-foreground hover:text-mint-dark hover:bg-transparent size-9 rounded-md"
             onClick={handleSearchVisibility}
+            aria-label={t('header.search')}
+            aria-expanded={searchVisible}
           >
             <SearchIcon className="h-4 w-4" />
           </Button>
@@ -163,6 +165,7 @@ export function Header() {
           {/* Shopping Bag */}
           <Link
             to="/cart"
+            aria-label={t('header.cart')}
             className="flex items-center gap-1.5 text-muted-foreground hover:text-mint-dark size-9 rounded-md"
           >
             <ShoppingBag className="h-4 w-4" />
@@ -174,6 +177,7 @@ export function Header() {
           {/* Language Toggle */}
           <Button
             onClick={toggleLanguage}
+            aria-label={t('header.changeLanguage')}
             className="hidden sm:flex items-center gap-1.5 text-muted-foreground hover:text-mint-dark hover:bg-transparent size-9 rounded-md"
           >
             <Globe className="h-4 w-4" />
@@ -186,6 +190,9 @@ export function Header() {
           <Button
             className="h-10 w-10 lg:hidden"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? t('header.closeMenu') : t('header.openMenu')}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
@@ -194,6 +201,7 @@ export function Header() {
 
       {/* Mobile Navigation */}
       <div
+        id="mobile-navigation"
         className={
           `lg:hidden overflow-hidden transition-all duration-300 ease-in-out bg-background
           ${isOpen ? 'max-h-150' : 'max-h-0'}`
@@ -269,6 +277,7 @@ export function Header() {
         />
         <Button
           type="submit"
+          aria-label={t('header.submitSearch')}
           className="bg-primary text-white size-8 shrink-0"
         >
           <SearchIcon className="h-4 w-4" />

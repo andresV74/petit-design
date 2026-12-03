@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useMemo } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { useProduct } from '@/hooks/useProduct.ts'
 import { addToCart } from '@/api/cart.ts'
@@ -9,6 +9,25 @@ import { CustomInfo } from '@/components/products/CustomInfo.tsx'
 import { FontSelector } from '@/components/products/FontSelector.tsx'
 import { Colors } from '@/components/products/Colors.tsx'
 import { FabricSelector, type Fabric } from '@/components/products/FabricSelector.tsx'
+import {
+  areAllOptionsSelected,
+  buildCartAttributes,
+  buildWhatsAppOrderMessage,
+  computeCharacterPrice,
+  computeProductPrice,
+  computeUnitPrice,
+  getProductColors,
+  getProductFabrics,
+  getVariantImageUrl,
+  getVariants,
+  hasMultipleVariants,
+  isColorAllowed,
+  normalizeQuantity,
+  resolveCartQuantity,
+  resolveSelectedVariant,
+  validateFabricsSelection,
+  type SelectedOptions,
+} from '@/lib/product/index.ts'
 import { Breadcrumbs } from '@/components/ui/breadcrumbs.tsx'
 import { Button } from '@/components/ui/button.tsx'
 import { useLanguage } from '@/lib/i18n.tsx'
@@ -23,10 +42,6 @@ import { normalizeColorName } from '@/components/utils/normalizeColorName.ts'
 import { Tooltip, TooltipProvider, TooltipTrigger, TooltipPortal, TooltipContent, TooltipArrow } from '@radix-ui/react-tooltip'
 import { LoadingIndicator } from '@/components/ui/loadingIndicator.tsx'
 import { ErrorMessage } from '@/components/ui/errorMessage.tsx'
-
-type SelectedOptions = {
-  [key: string]: string | undefined
-}
 
 export function ProductPage() {
   const { handle } = useParams<{ handle: string }>()
@@ -53,69 +68,9 @@ export function ProductPage() {
   const shortDescriptionEn = product?.shortDescriptionEn?.value
   const isCharacterPriced = product?.isCharacterPriced?.value === 'true'
   const fabricsQuantity = parseInt(product?.fabricsQuantity?.value ?? '0', 10)
-  const colorNodes = product?.color?.references?.nodes ?? []
-  const colors = colorNodes
-    .filter((node) => node.__typename === 'Metaobject')
-    .map((meta) => {
-      const fields = meta.fields ?? []
-
-      return {
-        id: meta.id,
-        name: fields.find((f) => f.key === 'value')?.value,
-        hex: fields.find((f) => f.key === 'color')?.value,
-        border: fields.find((f) => f.key === 'border')?.value
-      }
-    })
-  const girlFabricsNodes = product?.girlFabrics?.references?.nodes ?? []
-  const girlFabrics = girlFabricsNodes
-    .filter((node) => node.__typename === 'Metaobject')
-    .map((meta) => {
-      const fields = meta.fields ?? []
-
-      const gender = fields.find((f) => f.key === 'gender')
-      const nameEs = fields.find((f) => f.key === 'name_es')
-      const nameEn = fields.find((f) => f.key === 'name_en')
-      const imageField = fields.find((f) => f.key === 'image')
-
-      const imageRef = imageField?.reference
-      const imageUrl =
-        imageRef?.__typename === 'MediaImage'
-          ? imageRef.image?.url
-          : undefined
-
-      return {
-        id: meta.id,
-        gender: gender?.value as 'boy' | 'girl',
-        name_es: nameEs?.value,
-        name_en: nameEn?.value,
-        imageUrl: imageUrl
-      }
-    })
-  const boyFabricsNodes = product?.boyFabrics?.references?.nodes ?? []
-  const boyFabrics = boyFabricsNodes
-    .filter((node) => node.__typename === 'Metaobject')
-    .map((meta) => {
-      const fields = meta.fields ?? []
-
-      const gender = fields.find((f) => f.key === 'gender')
-      const nameEs = fields.find((f) => f.key === 'name_es')
-      const nameEn = fields.find((f) => f.key === 'name_en')
-      const imageField = fields.find((f) => f.key === 'image')
-
-      const imageRef = imageField?.reference
-      const imageUrl =
-        imageRef?.__typename === 'MediaImage'
-          ? imageRef.image?.url
-          : undefined
-
-      return {
-        id: meta.id,
-        gender: gender?.value as 'boy' | 'girl',
-        name_es: nameEs?.value,
-        name_en: nameEn?.value,
-        imageUrl: imageUrl
-      }
-    })
+  const colors = getProductColors(product)
+  const girlFabrics = getProductFabrics(product, 'girl')
+  const boyFabrics = getProductFabrics(product, 'boy')
 
   const productTitle = `${language === 'es' ? product?.title : product?.nameEn?.value} | Petit Design`
   const productDescription = language === 'es'
@@ -166,35 +121,15 @@ export function ProductPage() {
     if (!product) return
 
     const { fabrics: storedFabrics, clearFabric, removeFabric } = useFabricsStore.getState()
-    if (storedFabrics.length === 0) return
+    const { clearAll, removeIds } = validateFabricsSelection(product, storedFabrics)
 
-    const usesFabrics = product.useFabrics?.value === 'true'
-    const maxAllowed = Math.max(1, parseInt(product.fabricsQuantity?.value ?? '0', 10))
-    const productFabricIds = new Set(
-      [...(product.girlFabrics?.references?.nodes ?? []), ...(product.boyFabrics?.references?.nodes ?? [])]
-        .filter((node) => node.__typename === 'Metaobject')
-        .map((node) => node.id)
-    )
-
-    // A product without fabrics, must not inherit a previous selection
-    if (!usesFabrics || productFabricIds.size === 0) {
+    if (clearAll) {
       clearFabric()
       return
     }
 
-    if (storedFabrics.length > maxAllowed) {
-      const fabricsToRemove = storedFabrics.slice(maxAllowed)
-      fabricsToRemove.forEach((fabric) => {
-        removeFabric(fabric.id)
-      })
-    }
-
-    storedFabrics.forEach((fabric) => {
-      if (!productFabricIds.has(fabric.id)) {
-        removeFabric(fabric.id)
-      }
-    })
-  }, [product, fabricsQuantity])
+    removeIds.forEach((fabricId) => removeFabric(fabricId))
+  }, [product])
 
   // Drop a stored color that does not belong to the current product palette (or when it has none)
   useEffect(() => {
@@ -203,11 +138,7 @@ export function ProductPage() {
     const storedColor = useProductCustomsStore.getState().customs?.color
     if (!storedColor) return
 
-    const productColors = (product.color?.references?.nodes ?? []).filter(
-      (node) => node.__typename === 'Metaobject'
-    )
-
-    if (!productColors.some((color) => color.id === storedColor.id)) {
+    if (!isColorAllowed(product, storedColor.id)) {
       removeCustom('color')
     }
   }, [product, removeCustom])
@@ -226,62 +157,26 @@ export function ProductPage() {
     }
   }, [language, category, baseMinPrice?.amount, product])
 
-  const variants = (product?.variants?.edges ?? []).map(edge => edge.node)
-  const hasVariants = variants.length > 1
+  const variants = getVariants(product)
+  const hasVariants = hasMultipleVariants(variants)
 
-  const selectedVariant = useMemo(() => {
-    if (!hasVariants) return variants[0] || null
+  const selectedVariant = resolveSelectedVariant(product, selectedOptions, variants)
+  const allOptionsSelected = areAllOptionsSelected(product, selectedOptions)
 
-    return (
-      variants.find((variant) => {
-        const variantOpts = variant.selectedOptions || []
-        const options = product?.options ?? []
-
-        return options.every((option) => {
-          const optionNameKey = option.name.toLowerCase()
-          const selectedValue = selectedOptions[optionNameKey as keyof SelectedOptions]
-
-          if (!selectedValue) return true
-
-          return variantOpts.some(
-            (o) =>
-              o.name.toLocaleLowerCase() === optionNameKey &&
-              o.value === selectedValue
-          )
-        })
-      }) || null
-    )
-  }, [hasVariants, variants, product?.options, selectedOptions])
-
-  const allOptionsSelected =
-    (product?.options ?? []).length > 0 &&
-    (product?.options ?? []).every((option) =>
-      Boolean(selectedOptions[option.name.toLowerCase()])
-    )
-
-  const variantImageUrl = useMemo(() => {
-    if (!hasVariants || !allOptionsSelected) return undefined
-    const url = selectedVariant?.image?.url
-    if (!url || url === featuredImage?.url) return undefined
-    return url
-  }, [hasVariants, allOptionsSelected, selectedVariant, featuredImage])
-
+  const variantImageUrl = getVariantImageUrl({
+    hasVariants,
+    allOptionsSelected,
+    selectedVariant,
+    featuredImage,
+  })
 
   const variantPrice = selectedVariant?.price || null
-  const pricePerUnit = variantPrice || baseMinPrice
-  const productPrice = pricePerUnit
-    ? parseInt(String(pricePerUnit.amount ?? 0), 10) * productQuantity
-    : 0
+  const pricePerUnit = computeUnitPrice(variantPrice, baseMinPrice)
+  const productPrice = computeProductPrice(pricePerUnit, productQuantity)
 
-  const trimmedName = babyName.trim()
-  const numChars = isCharacterPriced ? trimmedName.length : 0
-  const totalPrice =
-    isCharacterPriced && pricePerUnit && numChars > 0
-      ? {
-          amount: (Number(pricePerUnit.amount) * numChars).toFixed(2),
-          currencyCode: pricePerUnit.currencyCode,
-        }
-      : null
+  const totalPrice = isCharacterPriced
+    ? computeCharacterPrice(pricePerUnit, babyName)
+    : null
 
   function handleChangeVariant(variant: string, e: React.ChangeEvent<HTMLSelectElement>) {
     setSelectedOptions((prev) => ({ ...prev, [variant]: e.target.value || undefined }))
@@ -289,10 +184,7 @@ export function ProductPage() {
   }
 
   function handleQuantityChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const parsed = parseInt(e.target.value, 10)
-    const nextQuantity = Number.isNaN(parsed) ? 1 : Math.min(5, Math.max(1, parsed))
-
-    setProductQuantity(nextQuantity)
+    setProductQuantity(normalizeQuantity(e.target.value))
     setAdded(false)
   }
 
@@ -318,50 +210,22 @@ export function ProductPage() {
     const variantId = (selectedVariant || variants[0])?.id
     if (!variantId) return
 
-    let quantity
-    let customAttrs: Record<string, string> | undefined
+    const quantity = resolveCartQuantity({ isCharacterPriced, babyName, productQuantity })
+    if (quantity === null) return
 
-    if (isCharacterPriced) {
-      const trimmedName = babyName.trim()
-      const chars = trimmedName.length
-      if (!chars) return
-
-      quantity = chars
-    } else {
-      quantity = productQuantity
-    }
-    customAttrs = { baby_name: trimmedName ? trimmedName : babyNameStore ?? '' }
-
-    if (selectedColorStore) {
-      customAttrs = { ...customAttrs, selected_color: selectedColorStore.name ?? '' }
-    }
-
-    if (selectedFontStore) {
-      customAttrs = { ...customAttrs, selected_font: selectedFontStore }
-    }
-
-    if (selectedFabricsStore.length > 0) {
-      const fabricNames = selectedFabricsStore
-        .map((fabric) => fabric.name_es ?? '')
-        .filter(Boolean)
-        .join(' / ')
-
-      if (fabricNames) {
-        customAttrs = { ...customAttrs, selected_fabric: fabricNames }
-      }
-    }
-
-    if (observations) {
-      customAttrs = { ...customAttrs, observations }
-    }
-
-    const attrsOrUndefined =
-      Object.keys(customAttrs ?? {}).length > 0 ? customAttrs : undefined
+    const customAttrs = buildCartAttributes({
+      babyName,
+      storedName: babyNameStore,
+      colorName: selectedColorStore?.name,
+      font: selectedFontStore,
+      fabrics: selectedFabricsStore,
+      observations,
+    })
 
     setAdding(true)
     setAdded(false)
     try {
-      await addToCart(variantId, quantity, attrsOrUndefined)
+      await addToCart(variantId, quantity, customAttrs)
       setAdded(true)
     } catch (err) {
       console.error(err)
@@ -381,53 +245,33 @@ export function ProductPage() {
       .filter(Boolean)
       .join(', ')
     const productUrl = `${window.location.origin}/producto/${handle}`
-    const price = parseInt(String(product?.priceRange?.minVariantPrice.amount))
+    const basePrice = parseInt(String(product?.priceRange?.minVariantPrice.amount))
     const variantPrice = parseInt(String(selectedVariant?.price.amount))
 
-    const messageLines = language === 'es'
-      ? [
-          `¡Hola! Me gustaría hacer un pedido:`,
-          ``,
-          `📦 *Producto:* ${product?.title}`,
-          `🔗 *Ver producto:* ${productUrl}`,
-        ]
-      : [
-          `Hello! I would like to place an order:`,
-          ``,
-          `📦 *Product:* ${product?.nameEn}`,
-          `🔗 *View product:* ${productUrl}`,
-        ];
+    const message = buildWhatsAppOrderMessage({
+      language,
+      productTitle: product?.title ?? '',
+      productTitleEn: product?.nameEn?.value,
+      productUrl,
+      variant: selectedVariant,
+      variantPrice,
+      basePrice,
+      babyName,
+      storedName: babyNameStore,
+      colorLabel,
+      font: selectedFontStore,
+      fabricNames: fabricName,
+      observations,
+    })
 
-    if (selectedVariant?.title !== 'Default Title') {
-      messageLines.push('');
-      messageLines.push(language === 'es' ? `🛒 *Variante:* ${selectedVariant?.title}` : `🛒 *Variant:* ${selectedVariant?.title}`);
-      messageLines.push(language === 'es' ? `💰 *Precio:* ${formatPrice(variantPrice)}` : `💰 *Price:* ${formatPrice(variantPrice)}`);
-    } else {
-      messageLines.push(language === 'es' ? `💰 *Precio:* ${formatPrice(price)}` : `💰 *Price:* ${formatPrice(price)}`);
-    }
-
-    messageLines.push('');
-    messageLines.push(language === 'es' ? `✨ *Personalización:*` : `✨ *Personalization:*`);
-    messageLines.push(language === 'es' ? `👶 Nombre del bebé: ${babyNameStore || 'Por definir'}` : `👶 Baby's name: ${babyName || 'To be defined'}`);
-    messageLines.push(language === 'es' ? `🎨 Color del bordado: ${colorLabel}` : `🎨 Embroidery color: ${colorLabel}`);
-    messageLines.push(language === 'es' ? `✍️ Tipo de letra: ${selectedFontStore}` : `✍️ Font type: ${selectedFontStore}`);
-    messageLines.push(language === 'es' ? `🧵 Tela: ${fabricName}` : `Fabric: ${fabricName}`);
-
-    messageLines.push(language === 'es'
-      ? `📝 Observaciones: ${observations || 'Ninguna'}`
-      : `📝 Observations: ${observations || 'None'}`
-    );
-    messageLines.push('');
-    messageLines.push(language === 'es' ? '¡Gracias!' : 'Thank you!');
-
-    trackWhatsAppClick(`Producto: ${language === 'es' ? product?.title : product?.nameEn}`, {
+    trackWhatsAppClick(`Producto: ${language === 'es' ? product?.title : product?.nameEn?.value}`, {
       content_category: 'Product Order',
       content_ids: [product?.id],
       currency: 'COP',
       value: product?.priceRange?.minVariantPrice.amount,
     });
 
-    window.open(getWhatsAppUrl({ message: messageLines.join('\n'), source: `Producto: ${language === 'es' ? product?.title : product?.nameEn}`, language }), '_blank');
+    window.open(getWhatsAppUrl({ message, source: `Producto: ${language === 'es' ? product?.title : product?.nameEn?.value}`, language }), '_blank');
   };
 
   if (!handle) return <p>Falta el handle del producto.</p>

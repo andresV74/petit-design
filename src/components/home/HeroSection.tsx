@@ -49,6 +49,7 @@ export function HeroSection() {
             <img
               key={image.id}
               src={image.imagen.reference.image.url}
+              alt=""
               role="presentation"
               decoding={index === currentIndex ? 'sync' : 'async'}
               aria-hidden={index !== currentIndex}
@@ -60,6 +61,7 @@ export function HeroSection() {
         ) : (
           <img
             src={images[0].imagen.reference.image.url}
+            alt=""
             role="presentation"
             aria-hidden="true"
             decoding="sync"

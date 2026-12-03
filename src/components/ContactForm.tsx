@@ -2,28 +2,15 @@ import { useState, useMemo, type ChangeEvent } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLanguage } from '@/lib/i18n.tsx'
 import { MessageCircle, Mail, Send, Baby, Phone, User, ShoppingBag } from 'lucide-react'
-import { z } from 'zod'
+import { getValidationErrors, type ContactFormData } from '@/lib/contactSchema.ts'
 import { trackFormSubmission } from '@/hooks/useMetaPixel'
 import { getWhatsAppUrl } from '@/lib/whatsapp.ts'
 import { formTranslations } from '@/const/contactFormTranslations.tsx'
 
-const getContactSchema = (language: 'es' | 'en') =>
-  z.object({
-    name: z.string().trim().min(1, language === 'es' ? 'El nombre es requerido' : 'Name is required').max(100, language === 'es' ? 'Máximo 100 caracteres' : 'Maximum 100 characters'),
-    email: z.email(language === 'es' ? 'Email inválido' : 'Invalid email').max(200, language === 'es' ? 'Máximo 200 caracteres' : 'Maximum 200 characters').optional(),
-    phone: z.string().trim().min(7, language === 'es' ? 'Número inválido' : 'Invalid number').max(20, language === 'es' ? 'Máximo 20 caracteres' : 'Maximum 20 characters'),
-    product: z.string().trim().max(200, language === 'es' ? 'Máximo 200 caracteres' : 'Maximum 200 characters').optional(),
-    gender: z.enum(['girl', 'boy', 'surprise']),
-    message: z.string().trim().max(500, language === 'es' ? 'Máximo 500 caracteres' : 'Maximum 500 characters').optional(),
-  });
-
 export const inputClasses = 'flex w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
-
-type ContactFormData = z.infer<ReturnType<typeof getContactSchema>>;
 
 export function ContactForm() {
   const { language } = useLanguage();
-  const contactSchema = getContactSchema(language);
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     phone: '',
@@ -33,26 +20,9 @@ export function ContactForm() {
   });
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
-  const getValidationErrors = (values: ContactFormData) => {
-    const result = contactSchema.safeParse(values);
-
-    if (result.success) {
-      return {} as Partial<Record<keyof ContactFormData, string>>;
-    }
-
-    const fieldErrors: Partial<Record<keyof ContactFormData, string>> = {};
-    result.error.issues.forEach(err => {
-      if (err.path[0]) {
-        fieldErrors[err.path[0] as keyof ContactFormData] = err.message;
-      }
-    });
-
-    return fieldErrors;
-  };
-
   const validationErrors = hasSubmitted
-    ? getValidationErrors(formData)
-    : ({} as Partial<Record<keyof ContactFormData, string>>);
+    ? getValidationErrors(language, formData)
+    : ({} as ReturnType<typeof getValidationErrors>);
 
   const location = useLocation()
   const isHomePage = location.pathname === '/'
@@ -70,7 +40,7 @@ export function ContactForm() {
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const fieldErrors = getValidationErrors(formData);
+    const fieldErrors = getValidationErrors(language, formData);
 
     setHasSubmitted(true);
 
@@ -130,7 +100,7 @@ export function ContactForm() {
       </div>
 
       <div className="p-6 pt-4">
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           {/* Name */}
           <div className="space-y-1.5">
             <label htmlFor="name" className="flex items-center gap-2 text-sm">
@@ -160,14 +130,15 @@ export function ContactForm() {
                 </label>
                 <input
                   id="email"
+                  type="email"
                   placeholder={t.emailPlaceholder}
-                  value={formData.email}
-                  onChange={(event: ChangeEvent<HTMLInputElement>) => handleInputChange('name', event.target.value)}
-                  className={`h-9 ${inputClasses} ${validationErrors.name ? 'border-destructive' : ''}`}
-                  autoComplete="name"
+                  value={formData.email ?? ''}
+                  onChange={(event: ChangeEvent<HTMLInputElement>) => handleInputChange('email', event.target.value)}
+                  className={`h-9 ${inputClasses} ${validationErrors.email ? 'border-destructive' : ''}`}
+                  autoComplete="email"
                 />
-                {validationErrors.name && (
-                  <p className="text-xs text-destructive">{validationErrors.name}</p>
+                {validationErrors.email && (
+                  <p className="text-xs text-destructive">{validationErrors.email}</p>
                 )}
               </div>
             )
