@@ -103,7 +103,7 @@ export function Footer() {
                   href="https://www.instagram.com/petit.design?igsh=a3Q3bTFnNjgzN2Nw&utm_source=qr"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-mint/10 text-mint-dark hover:bg-mint/20 transition-colors"
+                  className="block p-2 rounded-full bg-mint/10 text-mint-dark hover:bg-mint/20 transition-colors"
                   aria-label="Instagram"
                 >
                   <InstagramIcon className="h-5 w-5" />
@@ -114,7 +114,7 @@ export function Footer() {
                   href="https://www.facebook.com/share/1BnfqgVRwr/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-mint/10 text-mint-dark hover:bg-mint/20 transition-colors"
+                  className="block p-2 rounded-full bg-mint/10 text-mint-dark hover:bg-mint/20 transition-colors"
                   aria-label="Facebook"
                 >
                   <FacebookIcon className="h-5 w-5" />
@@ -125,7 +125,7 @@ export function Footer() {
                   href="https://www.tiktok.com/@petit.design0?_r=1&_t=ZS-93e1QVO98VN"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-mint/10 text-mint-dark hover:bg-mint/20 transition-colors"
+                  className="block p-2 rounded-full bg-mint/10 text-mint-dark hover:bg-mint/20 transition-colors"
                   aria-label="TikTok"
                 >
                   <TikTokIcon className="h-5 w-5" />
@@ -136,7 +136,7 @@ export function Footer() {
                   href="https://co.pinterest.com/petitanddesign/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-mint/10 text-mint-dark hover:bg-mint/20 transition-colors"
+                  className="block p-2 rounded-full bg-mint/10 text-mint-dark hover:bg-mint/20 transition-colors"
                   aria-label="Pinterest"
                 >
                   <PinterestIcon className="h-5 w-5 scale-150" />
@@ -148,7 +148,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick('Footer icono', { content_category: 'Footer' })}
-                  className="p-2 rounded-full bg-mint/20 text-mint-dark hover:bg-mint/30 transition-colors"
+                  className="block p-2 rounded-full bg-mint/20 text-mint-dark hover:bg-mint/30 transition-colors"
                   aria-label="WhatsApp"
                 >
                   <MessageCircle className="h-5 w-5" />
