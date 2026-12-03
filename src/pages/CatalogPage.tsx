@@ -75,7 +75,7 @@ export function CatalogPage({ first = 80 }: ImportsListProps) {
               className={
                 `px-4 py-2 rounded-full text-sm transition-colors
                 ${!category
-                  ? "bg-mint text-white"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:bg-mint-light"}`
               }
             >
@@ -88,7 +88,7 @@ export function CatalogPage({ first = 80 }: ImportsListProps) {
                 className={
                   `px-4 py-2 rounded-full text-sm transition-colors
                   ${category === handle
-                    ? "bg-mint text-white"
+                    ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground hover:bg-mint-light"}`
                 }
               >
@@ -106,7 +106,7 @@ export function CatalogPage({ first = 80 }: ImportsListProps) {
             </p>
             <Link
               to="/collections"
-              className="inline-block mt-4 text-mint hover:text-mint-dark underline"
+              className="inline-block mt-4 text-mint-dark underline hover:no-underline"
             >
               {t('catalog.allProducts')}
             </Link>

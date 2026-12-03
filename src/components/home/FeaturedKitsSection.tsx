@@ -39,7 +39,7 @@ export function FeaturedKitsSection({ first = 80 }: ImportsListProps) {
             </p>
             <Link
               to="/catalogo"
-              className="inline-block mt-4 text-mint hover:text-mint-dark underline"
+              className="inline-block mt-4 text-mint-dark underline hover:no-underline"
             >
               {t('catalog.allProducts')}
             </Link>

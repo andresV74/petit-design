@@ -39,21 +39,26 @@
     --popover: 0 0% 100%;
     --color-popover-foreground: hsl(210 10% 25%);
 
+    /* Pastel brand fill; pair it with the dark primary-foreground (AA on 65% mint). */
     --color-primary: hsl(168 40% 65%);
-    --color-primary-foreground: hsl(0 0% 100%);
+    --color-primary-foreground: hsl(168 40% 20%);
 
     --secondary: 210 20% 96%;
     --secondary-foreground: 210 10% 30%;
 
     --color-muted: hsl(210 15% 95%);
-    --color-muted-foreground: hsl(210 10% 45%);
+    --color-muted-foreground: hsl(210 10% 39%);
 
     --color-accent: hsl(168 35% 70%);
     --color-accent-foreground: hsl(168 40% 20%);
 
-    --color-destructive: hsl(0 84.2% 60.2%);
-    --color-destructive-hover: hsl(0 79% 70.2%);
+    --color-destructive: hsl(0 75% 46%);
+    --color-destructive-hover: hsl(0 75% 42%);
     --color-destructive-foreground: hsl(210 40% 98%);
+
+    /* WhatsApp CTA: darker than #25D366 so white text reaches AA. */
+    --color-whatsapp: hsl(142 70% 29%);
+    --color-whatsapp-dark: hsl(142 70% 25%);
 
     --color-border: hsl(210 15% 90%);
     --color-input: hsl(210 15% 90%);
@@ -64,7 +69,7 @@
     /* Custom colors for Petit Design - Mint Green, Light Gray, White */
     --color-mint: hsl(168 40% 65%);
     --color-mint-light: hsl(168 35% 85%);
-    --color-mint-dark: hsl(168 45% 45%);
+    --color-mint-dark: hsl(168 45% 30%);
     --color-gray-light: hsl(210 15% 95%);
     --color-gray-medium: hsl(210 10% 75%);
 
@@ -200,7 +205,7 @@
   }
 
   .group:hover .group-hover-text-primary {
-    color: var(--color-primary);
+    color: var(--color-mint-dark);
   }
 
   .border-destructive {

@@ -364,12 +364,12 @@ export function ProductPage() {
             {isCharacterPriced && totalPrice && (
               <p className="flex items-center gap-2">
                 <span>{t('product.totalPrice')}:</span>
-                <span className="text-2xl font-bold text-primary">{formatPrice(parseInt(String(totalPrice?.amount ?? 0), 10))}</span>
+                <span className="text-2xl font-bold text-mint-dark">{formatPrice(parseInt(String(totalPrice?.amount ?? 0), 10))}</span>
               </p>
             )}
 
             {!isCharacterPriced && pricePerUnit && (
-              <p className="text-2xl font-bold text-primary">
+              <p className="text-2xl font-bold text-mint-dark">
                 {productPrice
                   ? formatPrice(productPrice)
                   : formatPrice(parseInt(String(pricePerUnit.amount ?? 0), 10))
@@ -420,15 +420,15 @@ export function ProductPage() {
             {/* Trust badges */}
             <div className="flex flex-wrap flex-balance gap-4 py-4 border-y border-border">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Clock className="h-4 w-4 text-mint" />
+                <Clock className="h-4 w-4 text-mint-dark" />
                 <span>{t('product.productionTime')}: {productionDays} {t('product.days')}</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Shield className="h-4 w-4 text-mint" />
+                <Shield className="h-4 w-4 text-mint-dark" />
                 <span>Hecho en Colombia</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Heart className="h-4 w-4 text-mint" />
+                <Heart className="h-4 w-4 text-mint-dark" />
                 <span>Hecho con amor</span>
               </div>
             </div>
@@ -436,7 +436,7 @@ export function ProductPage() {
             {/* Personalization Form */}
             <div className="space-y-6 p-6 rounded-2xl bg-gray-light/50 border border-border">
               <h3 className="text-lg font-semibold flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-mint" />
+                <Sparkles className="h-5 w-5 text-mint-dark" />
                 {t('product.personalize')}
               </h3>
 

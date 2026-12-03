@@ -187,7 +187,7 @@ export function AboutPage() {
                 className="flex flex-col items-center text-center p-6 rounded-2xl bg-card border border-border/50 shadow-sm animate-fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="p-4 rounded-full bg-primary/10 text-primary mb-4">
+                <div className="p-4 rounded-full bg-primary/10 text-mint-dark mb-4">
                   <value.icon className="h-6 w-6" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">
@@ -219,7 +219,7 @@ export function AboutPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick('Nuestra Historia CTA', { content_category: 'About' })}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] text-white hover:bg-[#20BD5A] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-whatsapp text-white hover:bg-whatsapp-dark transition-colors"
             >
               {t('about.cta')}
             </a>

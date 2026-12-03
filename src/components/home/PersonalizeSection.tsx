@@ -129,7 +129,7 @@ export function PersonalizeSection({ first = 8 }: ImportsListProps) {
     <section className="py-16 md:py-24 bg-linear-to-b from-background">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <Badge className="gap-2 px-4 py-2 mb-4 bg-primary/10 text-primary border-transparent">
+          <Badge className="gap-2 px-4 py-2 mb-4 bg-primary/10 text-mint-dark border-transparent">
             <Sparkles className="h-4 w-4 " />
             <span className="text-sm">
               {t('personalization.badge')}

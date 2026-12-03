@@ -86,9 +86,9 @@ export function ContactForm() {
       <div className="grid p-6 pb-2 items-center grid-cols-[auto_1fr] gap-x-3">
         <div className="mx-auto flex items-center justify-center rounded-full bg-primary/10 h-9 w-9">
           {isHomePage ? (
-            <MessageCircle className="h-5 w-5 text-primary" />
+            <MessageCircle className="h-5 w-5 text-mint-dark" />
           ) : (
-            <Mail className="h-5 w-5 text-primary" />
+            <Mail className="h-5 w-5 text-mint-dark" />
           )}
         </div>
         <h3 className="leading-none tracking-tight text-xl md:text-2xl">
@@ -264,7 +264,7 @@ export function ContactForm() {
           {/* Submit button */}
           <button
             type="submit"
-            className="h-10 px-4 py-2 w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] rounded-md text-white cursor-pointer"
+            className="h-10 px-4 py-2 w-full flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark rounded-md text-white cursor-pointer"
           >
             <Send className="h-4 w-4" />
             {t.sendButton}

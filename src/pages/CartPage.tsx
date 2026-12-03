@@ -134,7 +134,7 @@ export function CartPage() {
               </div>
 
               <div className='col-span-full md:col-auto content-end py-6 px-8 bg-mint-light/20 border-t md:border-t-0 md:border-l border-border text-center'>
-                <p className='text-[26px] font-bold text-primary'>
+                <p className='text-[26px] font-bold text-mint-dark'>
                   {formatPrice(parseInt(price ?? 0, 10) * line.quantity)}
                 </p>
 
@@ -231,7 +231,7 @@ export function CartPage() {
                 document.getElementById('accept-terms')?.focus()
               }
             }}
-            className={`inline-flex items-center justify-center whitespace-nowrap ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent h-11 rounded-md px-10 w-fit bg-primary text-primary-foreground text-xl font-bold py-6 ${acceptedTerms ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'}`}
+            className={`inline-flex items-center justify-center whitespace-nowrap ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/90 h-11 rounded-md px-10 w-fit bg-primary text-primary-foreground text-xl font-bold py-6 ${acceptedTerms ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'}`}
           >
             {t('cart.checkout')}
           </a>

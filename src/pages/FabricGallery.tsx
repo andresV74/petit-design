@@ -162,7 +162,7 @@ export function FabricGallery({ first, gender }: FabricGalleryProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick('Catálogo de Telas', { content_category: 'Fabrics' })}
-              className="text-sm text-mint-dark hover:text-mint underline shrink-0"
+              className="text-sm text-mint-dark hover:text-foreground underline shrink-0"
             >
               {t('fabricGallery.seeMore')}
             </Link>
@@ -196,7 +196,7 @@ export function FabricGallery({ first, gender }: FabricGalleryProps) {
                 </div>
 
                 {/* Name below image */}
-                <h3 className="mt-3 text-center text-foreground text-balance group-hover:text-primary transition-colors">
+                <h3 className="mt-3 text-center text-foreground text-balance group-hover:text-mint-dark transition-colors">
                   {language === 'es' ? fabric.name_es : fabric.name_en}
                 </h3>
               </button>

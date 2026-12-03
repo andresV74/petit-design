@@ -48,7 +48,7 @@ export function SearchPage() {
             </p>
             <Link
               to="/collections"
-              className="inline-block mt-4 text-mint hover:text-mint-dark underline"
+              className="inline-block mt-4 text-mint-dark underline hover:no-underline"
             >
               {t('search.viewAll')}
             </Link>

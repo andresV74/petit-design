@@ -101,7 +101,7 @@ export function FabricSelector({
 						{selectedFabrics.map((fabric) => (
 							<span
 								key={fabric.id}
-								className="inline-flex items-center gap-1 text-xs text-primary bg-primary/10 px-2 py-1 rounded-full"
+								className="inline-flex items-center gap-1 text-xs text-mint-dark bg-primary/10 px-2 py-1 rounded-full"
 							>
 								{fabricName(fabric)}
 								<button
@@ -173,7 +173,7 @@ export function FabricSelector({
 						rel="noopener noreferrer"
 						className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 					>
-						<MessageCircle className="h-4 w-4 text-mint" />
+						<MessageCircle className="h-4 w-4 text-mint-dark" />
 						{t('product.moreOptions')}
 					</a>
 				</div>

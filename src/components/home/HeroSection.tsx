@@ -115,7 +115,7 @@ export function HeroSection() {
 
             <Button
               asChild
-              className="bg-mint hover:bg-mint-dark text-white hover:text-white h-11 rounded-md mt-4 px-8 w-fit"
+              className="bg-primary hover:bg-mint-dark text-primary-foreground hover:text-white h-11 rounded-md mt-4 px-8 w-fit"
             >
               <Link to="/collections" className="gap-2">
                 {t('hero.cta')}

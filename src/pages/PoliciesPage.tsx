@@ -128,7 +128,7 @@ export function PoliciesPage() {
             <p className="text-muted-foreground mb-6">
               {t('policies.moreDescription')}
             </p>
-            <Button asChild className="h-11 rounded-md px-8 bg-[#25D366] hover:bg-[#20BD5A] text-white gap-2">
+            <Button asChild className="h-11 rounded-md px-8 bg-whatsapp hover:bg-whatsapp-dark text-white gap-2">
               <a
                 href={getWhatsAppUrl({ message: t('policies.moreCtaMessage'), source: 'Políticas y Normas de Envío', language })}
                 target="_blank"

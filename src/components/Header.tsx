@@ -278,7 +278,7 @@ export function Header() {
         <Button
           type="submit"
           aria-label={t('header.submitSearch')}
-          className="bg-primary text-white size-8 shrink-0"
+          className="bg-primary text-primary-foreground size-8 shrink-0"
         >
           <SearchIcon className="h-4 w-4" />
         </Button>

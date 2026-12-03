@@ -21,7 +21,7 @@ export function ProductLongDescription({ description }: ProductLongDescriptionPr
         className="w-full flex items-center justify-between p-5 bg-muted/30 hover:bg-muted/50 transition-colors text-left rounded-2xl cursor-pointer focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2"
       >
         <div className="flex items-center gap-2">
-          <FileText className="h-5 w-5 text-primary" />
+          <FileText className="h-5 w-5 text-mint-dark" />
           <span className="font-display text-lg font-semibold">
             {t('product.fullDescription')}
           </span>
